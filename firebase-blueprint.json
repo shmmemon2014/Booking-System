@@ -1,0 +1,68 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A booking made by a user for a specific time slot.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who booked the appointment."
+        },
+        "userName": {
+          "type": "string",
+          "description": "The name of the user who booked the appointment."
+        },
+        "date": {
+          "type": "string",
+          "description": "The date of the appointment in YYYY-MM-DD format."
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "The time range of the appointment (e.g., '09:00 - 10:00')."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the booking (e.g., 'booked')."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the booking was created."
+        }
+      },
+      "required": ["userId", "date", "timeSlot", "status", "createdAt"]
+    },
+    "AvailableSlot": {
+      "title": "Available Slot",
+      "description": "A time slot created by the admin that users can book.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "The date of the slot in YYYY-MM-DD format."
+        },
+        "timeSlot": {
+          "type": "string",
+          "description": "The time range (e.g., '09:00 - 10:00')."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the slot was created."
+        }
+      },
+      "required": ["date", "timeSlot", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of all appointments."
+    },
+    "/availableSlots/{slotId}": {
+      "schema": "AvailableSlot",
+      "description": "Collection of slots defined by the admin."
+    }
+  }
+}
